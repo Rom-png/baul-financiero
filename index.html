@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Baúl Financiero Game</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+  text-align:center;
+}
+
+.container{max-width:900px;margin:auto;padding:20px;}
+
+.card{
+  background:#111827;
+  padding:20px;
+  margin-top:15px;
+  border-radius:15px;
+}
+
+input{
+  padding:10px;
+  border-radius:8px;
+  border:none;
+  width:200px;
+  text-align:center;
+  margin:5px;
+}
+
+button{
+  padding:10px 15px;
+  margin:5px;
+  border:none;
+  border-radius:10px;
+  background:#22c55e;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{background:#16a34a;}
+
+.hidden{display:none;}
+
+canvas{
+  background:white;
+  border-radius:12px;
+  margin-top:10px;
+}
+
+/* 🎨 TEORÍA ESTILO */
+h2{color:#38bdf8;}
+h3{color:#a78bfa;}
+p{line-height:1.5;}
+
+.legend{
+  font-size:14px;
+  margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- 🟢 PANTALLA 1 -->
+<div id="p1">
+
+<div class="bank-screen">
+
+  <div class="bank-card">
+
+    <h1 class="bank-title">🧭 EL BAÚL FINANCIERO</h1>
+
+    <p class="bank-text">
+      Has encontrado un antiguo sistema financiero llamado
+      <b>El Baúl Financiero</b>.
+      Solo quienes entienden cómo funciona el dinero pueden dominarlo.
+    </p>
+
+    <p class="bank-text">
+      Tu misión es aprender cómo crece el dinero, tomar decisiones inteligentes
+      y descubrir qué tipo de estratega financiero eres.
+    </p>
+
+    <div class="bank-divider"></div>
+
+    <h3 class="bank-subtitle">👤 Ingresa tu nombre</h3>
+
+    <input id="nombre" placeholder="Tu nombre">
+
+    <br><br>
+
+    <button class="bank-button" onclick="iniciar()">
+      🚀 ENTRAR
+    </button>
+
+    <p id="msg"></p>
+
+  </div>
+
+</div>
+
+</div>
+
+<!-- 🟦 PANTALLA 2 -->
+<div id="p2" class="hidden">
+
+<h2>📊 Simulación financiera</h2>
+
+<div class="card">
+
+<h3>🧠 Interés simple vs compuesto</h3>
+
+<p>🟢 Simple: crecimiento estable sobre capital inicial.</p>
+
+<p>🔵 Compuesto: crecimiento acelerado por reinversión de intereses.</p>
+
+<p>⚠ Importante: 📌 En periodos cortos (1–2 años), el interés simple y compuesto son muy parecidos, pero a partir de más tiempo (>5 años) el interés compuesto crece mucho más rápido por el efecto bola de nieve.</p>
+
+</div>
+
+<div class="card">
+
+
+<input id="c" placeholder="Capital S/">
+<input id="r" placeholder="Tasa simple %">
+<input id="r2" placeholder="Tasa compuesta %">
+<input id="t" placeholder="Años">
+
+<br>
+
+<button onclick="simular()">Simular</button>
+
+</div>
+
+<canvas id="grafico" width="700" height="300"></canvas>
+
+<div class="legend">
+🔵 Interés simple (crecimiento lineal) | 🔴 Interés compuesto (crecimiento exponencial)
+</div>
+
+<div class="card">
+<button onclick="irTeoria()">Continuar</button>
+</div>
+
+</div>
+
+<!-- 🟧 PANTALLA 3 -->
+<div id="p3" class="hidden">
+
+<h2>📘 Teoría financiera</h2>
+
+<div class="card">
+
+<h3>📌 ¿Qué es el interés?</h3>
+
+<p>
+Interés: Es el dinero adicional que se obtiene al invertir o ahorrar un capital durante un tiempo.
+</p>
+<p>
+Tasa de interés: Porcentaje que indica cuánto se gana o se paga por usar dinero en un tiempo determinado.
+</p>
+
+
+</div>
+
+<div class="card">
+
+<h3>🟢 Interés Simple</h3>
+
+<p>
+Se calcula solo sobre el capital inicial. Crecimiento constante y predecible.
+</p>
+
+<p><b>Fórmula:</b> Interés simple = Capital × Tasa × Tiempo</p>
+
+<p>
+📌 Ejemplo:
+
+Capital: S/ 5000
+Tasa: 5% anual
+Tiempo: 3 años
+
+<p>
+Cálculo:5000×0.05×3=750
+</p>
+<p>
+✅ Interés ganado: S/ 750
+✅ Monto final: S/ 5750
+</p>
+<p>
+Uso común: Préstamos a corto plazo donde el capital inicial no cambia e inversiones con tasa fija.
+</p>
+</div>
+
+<div class="card">
+
+<h3>🔵 Interés Compuesto</h3>
+
+<p>
+Los intereses se reinvierten y generan nuevos intereses sobre un capital cada vez mayor, creando un crecimiento exponencial o “efecto bola de nieve”.
+</p>
+
+<p><b>Fórmula:</b> A = P(1 + r/n)^(nt) </p>
+
+<p>Dónde:
+
+A = Importe total (capital + intereses);
+P = Monto principal;
+r = Tasa de interés anual (decimal);
+n = Número de períodos de capitalización por año;
+t = Tiempo que el dinero está invertido o prestado (en años) </p>
+
+<p>
+📌 Ejemplo:
+
+Inversión inicial: USD 10 000
+Tasa: 5% anual
+Tiempo: 3 años
+
+<p>
+✅ Monto final: USD 11 576,25
+✅ Interés ganado: USD 1 576,25
+
+</p>
+<p>
+De esa ganancia:
+
+USD 1 500: interés sobre el capital inicial.
+✅ USD 76,25: interés sobre intereses acumulados.
+</p>
+</p>
+💡 Conclusión: Al reinvertir las ganancias, el dinero crece cada vez más rápido.
+</p>
+<p>
+Uso común: Ahorro e inversión a largo plazo: Ideal para fondos de jubilación, fondos mutuos o cuentas de ahorro. Tarjetas de crédito: los bancos lo usan para calcular deudas, que pueden crecer rápido si no se paga a tiempo.
+</p>
+</div>
+
+<div class="card">
+
+<h3>Importante</h3>
+
+<p>
+Toda inversión implica riesgos y existe la posibilidad de perder parte o todo el dinero invertido. Debido a los riesgos financieros: Caída del valor: la inversión puede perder valor con el tiempo.
+
+Problemas de la empresa: una empresa puede tener pérdidas o quebrar. Inflación: el dinero pierde poder de compra. O Cambios económicos: crisis o decisiones políticas pueden afectar los mercados y las inversiones.
+</p>
+
+</div>
+<div class="card">
+<h3>🎯 Prepárate para el desafío financiero</h3>
+<p>
+📊 A continuación se evaluarán tus conocimientos mediante preguntas sobre educación financiera.
+</p>
+
+<p>
+De acuerdo con la cantidad de respuestas correctas, obtendrás dinero virtual que podrás invertir en el sistema.
+</p>
+
+<p>
+💰 Ese dinero determinará tu nivel dentro del juego:
+</p>
+
+<p>
+🟢 Aprendiz de ahorrador<br>
+🔵 Estratega financiero<br>
+🟡 Magnate financiero
+</p>
+
+<p>
+Cuanto mejor respondas, mayor será tu capital inicial y más oportunidades tendrás de crecer en el sistema financiero.
+</p>
+
+</div>
+
+<div class="card">
+
+
+  <button onclick="irQuiz()">🎮 Ir al Quiz </button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function iniciar(){
+document.getElementById("p1").classList.add("hidden");
+document.getElementById("p2").classList.remove("hidden");
+}
+
+function simular(){
+
+let C=+document.getElementById("c").value;
+let r1=+document.getElementById("r").value/100;
+let r2=+document.getElementById("r2").value/100;
+let t=+document.getElementById("t").value;
+
+let simple=[];
+let comp=[];
+let val=C;
+
+for(let i=0;i<=t;i++){
+simple.push(C + C*r1*i);
+val = i==0 ? C : val*(1+r2);
+comp.push(val);
+}
+
+let canvas=document.getElementById("grafico");
+let ctx=canvas.getContext("2d");
+
+let i=0;
+clearInterval(window.anim);
+
+window.anim=setInterval(()=>{
+
+ctx.clearRect(0,0,700,300);
+
+let max=Math.max(...simple,...comp);
+let sx=600/(simple.length-1);
+let sy=250/max;
+
+/* ejes */
+ctx.beginPath();
+ctx.moveTo(50,20);
+ctx.lineTo(50,270);
+ctx.lineTo(650,270);
+ctx.stroke();
+
+/* puntos */
+for(let j=0;j<=i;j++){
+
+ctx.fillStyle="blue";
+ctx.beginPath();
+ctx.arc(50+j*sx,270-simple[j]*sy,4,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle="red";
+ctx.beginPath();
+ctx.arc(50+j*sx,270-comp[j]*sy,4,0,Math.PI*2);
+ctx.fill();
+}
+
+i++;
+
+if(i>simple.length-1) clearInterval(window.anim);
+
+},400);
+}
+
+function irTeoria(){
+document.getElementById("p2").classList.add("hidden");
+document.getElementById("p3").classList.remove("hidden");
+}
+// ===============================
+// 🎮 PANTALLA 4 - QUIZ REAL (CORREGIDO)
+// ===============================
+
+// =========================
+// 🎲 BANCO DE PREGUNTAS
+// =========================
+
+// 🟢 BÁSICAS
+const base = [
+{q:"El interés simple se calcula solo sobre el capital inicial.",a:true},
+{q:"El interés simple genera intereses sobre intereses.",a:false},
+{q:"El tiempo influye en el crecimiento del dinero.",a:true},
+{q:"El interés simple cambia la base de cálculo en cada periodo.",a:false},
+{q:"El interés compuesto crece porque los intereses generados se vuelven a invertir y generan nuevos intereses.",a:true},
+{q:"En el interés simple, el capital inicial se mantiene igual durante todo el tiempo.",a:true},
+{q:"El interés compuesto depende de la reinversión.",a:true},
+{q:"El interés simple usa capital variable.",a:false},
+{q:"El dinero siempre crece sin riesgo.",a:false},
+{q:"El interés simple es más estable.",a:true},
+{q:"El interés compuesto crece de manera lineal.",a:false},
+{q:"El interés simple se usa principalmente en préstamos de largo plazo.",a:false},
+{q:"El interés compuesto nunca se usa en finanzas reales.",a:false},
+{q:"El tiempo no afecta el interés simple.",a:false},
+{q:"El interés simple no genera efecto bola de nieve.",a:true}
+];
+
+// 🔵 INTERMEDIAS
+const intermedio = [
+{q:"La capitalización mensual hace crecer el dinero más rápido que la capitalización anual.",a:true,feedback:"La frecuencia de capitalización acelera el interés compuesto."},
+{q:"La tarjeta de crédito funciona siempre como interés simple.",a:false,feedback:"Los intereses se calculan sobre saldo variable."},
+{q:"El ahorro genera interés compuesto si se reinvierte.",a:true,feedback:"Correcto. Se reinvierten los intereses y el dinero crece más rápido."},
+{q:"El interés compuesto es menor a largo plazo.",a:false,feedback:"Es mayor con el tiempo."},
+{q:"La inflación afecta el valor del dinero.",a:true,feedback:"Reduce el poder adquisitivo."},
+{q:"El interés compuesto no depende del tiempo.",a:false,feedback:"Sí depende del tiempo."},
+{q:"Pagar el monto mínimo de la tarjeta de crédito hace que la deuda aumente con el tiempo",a:true,feedback:"Genera acumulación de intereses."},
+{q:"El riesgo influye en la tasa de interés.",a:true,feedback:"Mayor riesgo = mayor tasa."},
+{q:"Sin reinversión de intereses, el dinero crece de forma lineal.",a:true},
+{q:"El interés compuesto solo existe en bancos.",a:false,feedback:"También en tarjetas y créditos."},
+{q:"A mayor tiempo, mayor es la diferencia entre el interés simple y el compuesto.",a:true,feedback:"Correcto:La diferencia aumenta con el tiempo."},
+{q:"El interés simple y el interés compuesto siempre dan el mismo resultado.",a:false,feedback:"El interés compuesto crece más porque reinvierte los intereses"},
+{q:"Si los intereses se calculan solo sobre el capital inicial, es interés simple",a:true,feedback:"Correcto.Solo usa el capital inicial."},
+{q:"El interés compuesto no existe en la vida real.",a:false,feedback:"Sí existe en muchos productos."},
+{q:"El interés simple es mejor a largo plazo.",a:false,feedback:"El compuesto crece más."}
+];
+
+// 🟡 AVANZADAS
+const avanzado = [
+{
+q:"En un plazo fijo donde la tasa se aplica solo sobre el capital inicial y no hay reinversión, corresponde al interés simple.",
+a:false,
+feedback:"Incorrecto. Algunos plazos fijos pueden generar interés compuesto si se reinvierten los intereses."
+},
+{
+q:"Una cuenta de ahorro capitaliza intereses mensualmente y los suma al saldo. ¿Esto corresponde a interés compuesto?",
+a:true,
+feedback:"Correcto. Los intereses se reinvierten cada mes, aumentando la base de cálculo."
+},
+{
+q:"Una compra en cuotas cuesta más que al contado. ¿Ese aumento puede representar el costo del financiamiento?",
+a:true,
+feedback:"Correcto. La diferencia de precio en cuotas representa el costo de financiar la compra."
+},
+{
+q:"Una tarjeta de crédito genera intereses sobre saldo pendiente si no se paga a fin de mes. ¿Esto se comporta como interés compuesto?",
+a:true,
+feedback:"Correcto. La deuda crece porque los intereses se aplican sobre un saldo que cambia."
+},
+{
+q:"Un préstamo aplica intereses siempre sobre el capital inicial sin importar pagos. ¿Esto es interés simple?",
+a:true,
+feedback:"Correcto. La base fija define el interés simple."
+},
+{
+q:"Una tienda ofrece cuotas con recargo incluido en el precio final. ¿Esto puede representar un costo financiero?",
+a:true,
+feedback:"Correcto. El recargo funciona como tasa implícita de financiamiento."
+},
+{
+q:"Un préstamo recalcula intereses cada mes sobre el saldo restante. ¿Esto se comporta como interés compuesto?",
+a:true,
+feedback:"Correcto. La base cambia y genera acumulación progresiva."
+},
+{
+q:"Una empresa dice que sus cuotas no tienen interés pero el precio final es mayor. ¿Esto significa que no hay costo financiero?",
+a:false,
+feedback:"Incorrecto. Aunque no se muestre como interés, el precio final mayor indica que sí existe un costo de financiamiento incluido."
+},
+{
+q:"Un crédito cobra intereses sobre el saldo que queda por pagar. ¿Esto corresponde a interés simple?",
+a:false,
+feedback:"Incorrecto. El interés simple se calcula solo sobre capital inicial."
+},
+{
+q:"Una compra en cuotas aumenta el precio final respecto al contado. ¿Puede existir tasa implícita?",
+a:true,
+feedback:"El aumento del precio en cuotas representa el costo de financiar la compra en el tiempo, aunque no se muestre como interés explícito."
+},
+{
+q:"Si se paga solo el mínimo de una tarjeta de crédito, la deuda puede crecer. ¿Esto es efecto compuesto?",
+a:true,
+feedback:"Correcto. Los intereses se acumulan sobre el saldo restante."
+},
+{
+q:"Una empresa ofrece cuotas sin interés pero el precio final es mayor. ¿Es correcto decir que no hay costo financiero?",
+a:false,
+feedback:"Incorrecto. El costo puede estar incluido en el precio final."
+},
+{
+q:"Solo los bancos pueden aplicar intereses. ¿Esto es correcto?",
+a:false,
+feedback:"Incorrecto. También lo hacen tiendas, financieras y empresas comerciales."
+},
+{
+q:"Mientras más tiempo tardes en pagar, más intereses se acumulan, y por eso pagas más en total.",
+a:true,
+feedback:"Correcto. A mayor tiempo de financiamiento, se acumulan más intereses según la tasa del crédito, aumentando el costo total."
+},
+{
+q:"El interés solo existe en bancos. ¿Esto es correcto?",
+a:false,
+feedback:"Incorrecto. El interés no solo se aplica en bancos, también aparece en tarjetas de crédito, préstamos de tiendas, compras en cuotas y otros productos financieros."
+}
+];
+
+// =========================
+// VARIABLES
+// =========================
+
+let preguntas = [];
+let preguntaActual = 0;
+let dinero = 0;
+let jugador = "";
+
+// =========================
+// NIVEL
+// =========================
+
+function nivel(){
+if(dinero < 300) return "🟢 Aprendiz";
+if(dinero < 700) return "🔵 Estratega";
+return "🟡 Magnate";
+}
+
+// =========================
+// UI
+// =========================
+
+function actualizar(){
+document.getElementById("dinero").innerText = dinero;
+document.getElementById("progreso").innerText =
+`${jugador} | ${nivel()} | ${preguntaActual+1}/15`;
+}
+
+function mostrar(){
+document.getElementById("pregunta").innerText =
+preguntas[preguntaActual].q;
+actualizar();
+}
+
+// =========================
+// RESPONDER
+// =========================
+
+function responder(r){
+
+// evitar doble click
+if (window.bloqueadoQuiz) return;
+window.bloqueadoQuiz = true;
+
+let correcta = preguntas[preguntaActual].a;
+let fb = preguntas[preguntaActual].feedback || "";
+let info = document.getElementById("info");
+
+let mensaje = "";
+
+if(r === correcta){
+    dinero += 100;
+    mensaje = "✔ Correcto";
+} else {
+    dinero -= 50;
+    mensaje = "❌ Incorrecto";
+}
+
+if(dinero < 0) dinero = 0;
+
+// mostrar feedback completo
+info.innerText = mensaje;
+if(fb) info.innerText += "\n\n" + fb;
+
+actualizar();
+
+// siguiente pregunta después del tiempo de lectura
+setTimeout(()=>{
+
+    preguntaActual++;
+
+    if(preguntaActual < preguntas.length){
+
+        info.innerText = "";
+        mostrar();
+
+        window.bloqueadoQuiz = false;
+        return;
+    }
+
+    // FINAL DEL QUIZ
+    document.getElementById("pregunta").innerText =
+    "🎉 Quiz completado. Accediendo al sistema financiero...";
+
+    document.getElementById("info").innerText =
+    "Resultado: " + nivel();
+
+    document.getElementById("progreso").innerText =
+    "15/15 completado";
+
+    document.querySelectorAll("#p4 button").forEach(b=>{
+        if(b.innerText.includes("Verdadero") || b.innerText.includes("Falso")){
+            b.style.display = "none";
+        }
+    });
+
+    if(!document.getElementById("btnFinal")){
+
+        let btn = document.createElement("button");
+        btn.id = "btnFinal";
+        btn.innerText = "🚀 Entrar al sistema financiero";
+
+        btn.style.cssText = `
+        padding:12px 18px;
+        border:none;
+        border-radius:10px;
+        background:#2563eb;
+        color:white;
+        font-weight:bold;
+        cursor:pointer;
+        margin-top:10px;
+        `;
+
+        btn.onclick = function(){
+            document.getElementById("p4").classList.add("hidden");
+            mostrarPantalla5();
+        };
+
+        document.querySelector("#p4 .card").appendChild(btn);
+    }
+
+},3500);
+
+}
+
+// =========================
+// INICIO QUIZ
+// =========================
+
+function irQuiz(){
+
+jugador = document.getElementById("nombre").value || "Jugador";
+
+preguntaActual = 0;
+dinero = 0;
+
+document.getElementById("p3").classList.add("hidden");
+
+let p4 = document.getElementById("p4");
+
+if(!p4){
+p4 = document.createElement("div");
+p4.id = "p4";
+document.body.appendChild(p4);
+}
+
+let b = [...base].sort(()=>Math.random()-0.5).slice(0,5);
+let m = [...intermedio].sort(()=>Math.random()-0.5).slice(0,5);
+let a = [...avanzado].sort(()=>Math.random()-0.5).slice(0,5);
+
+preguntas = [...b, ...m, ...a].sort(()=>Math.random()-0.5);
+
+p4.innerHTML = `
+<div class="container">
+<h2>🎮 Quiz Financiero</h2>
+
+<div class="card">
+<h3 id="pregunta"></h3>
+
+<button onclick="responder(true)">✔ Verdadero</button>
+<button onclick="responder(false)">❌ Falso</button>
+
+<p id="info"></p>
+
+<h3>💰 Dinero: S/ <span id="dinero">0</span></h3>
+<h4 id="progreso"></h4>
+</div>
+</div>
+`;
+
+p4.classList.remove("hidden");
+
+mostrar();
+}
+
+// =========================
+// 🏦 PANTALLA 5 - BAÚL FINANCIERO
+// =========================
+
+function mostrarPantalla5(){
+
+let p5 = document.getElementById("p5");
+
+if(!p5){
+p5 = document.createElement("div");
+p5.id = "p5";
+document.body.appendChild(p5);
+}
+
+p5.innerHTML = `
+<div class="bank-screen">
+
+  <div class="bank-card">
+
+    <h1 class="bank-title">🏦 BAÚL FINANCIERO</h1>
+
+    <p class="bank-text">
+      Estás dentro del Baúl Financiero, un sistema donde cada decisión puede hacerte rico… o hacerte perderlo todo.
+    </p>
+
+    <p class="bank-text">
+      Tu misión es convertir tu dinero en <b>S/ 5000 o más</b> antes de quedarte sin tus 5 intentos.
+    </p>
+
+    <p class="bank-text">
+      Empiezas con el dinero del quiz. Desde ahí todo depende de ti.
+    </p>
+
+    <div class="bank-divider"></div>
+
+    <h3 class="bank-subtitle">🎮 Acciones disponibles</h3>
+
+    <ul class="bank-list">
+      <li>💸 Invertir tu dinero con riesgo variable</li>
+      <li>⏳ Avanzar el tiempo y ver cambios del mercado</li>
+      <li>🎁 Abrir el Baúl Financiero (eventos sorpresa)</li>
+    </ul>
+
+    <div class="bank-divider"></div>
+
+    <h3 class="bank-subtitle danger">⚠ IMPORTANTE</h3>
+
+    <p class="bank-text">
+      Nada está asegurado. El sistema cambia en cada decisión.
+    </p>
+
+    <p class="bank-text">
+      Si pierdes tus 5 intentos, vuelves al inicio. Si llegas a S/ 5000 o más, ganas.
+    </p>
+
+    <div class="bank-divider"></div>
+
+    <button class="bank-button" onclick="mostrarPantalla6()">
+      🚀 ENTRAR AL SISTEMA
+    </button>
+
+  </div>
+
+</div>
+`;
+
+p5.classList.remove("hidden");
+}
+
+
+// =========================
+// 🎨 CSS PANTALLA 5 (ESTILO BANCO)
+// =========================
+
+const style = document.createElement("style");
+style.innerHTML = `
+
+.bank-screen{
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  font-family:Arial;
+  color:white;
+}
+
+.bank-card{
+  width:85%;
+  max-width:600px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:18px;
+  padding:25px;
+  backdrop-filter: blur(12px);
+  box-shadow:0 0 25px rgba(0,0,0,0.4);
+}
+
+.bank-title{
+  text-align:center;
+  color:#ffd36a;
+  margin-bottom:10px;
+}
+
+.bank-text{
+  font-size:14px;
+  line-height:1.5;
+  margin:10px 0;
+}
+
+.bank-subtitle{
+  margin-top:10px;
+  color:#7cc7ff;
+}
+
+.bank-subtitle.danger{
+  color:#ff6b6b;
+}
+
+.bank-list{
+  padding-left:18px;
+  font-size:14px;
+}
+
+.bank-divider{
+  height:1px;
+  background:rgba(255,255,255,0.1);
+  margin:15px 0;
+}
+
+.bank-button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#ffd36a,#ff9f1c);
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.bank-button:hover{
+  transform:scale(1.02);
+}
+
+`;
+
+document.head.appendChild(style);
+
+// ===============================
+// 🏦 VARIABLES
+// ===============================
+let saldoBase6 = 0;
+let tasa6 = 0;
+let años6 = 1;
+let tipo6 = "compuesta";
+let meta6 = 5000;
+
+let eventoUsado6 = false;
+let pantalla = 6;
+
+// 🔥 valor final real de la simulación
+let valorFinalSimulacion = 0;
+
+// ===============================
+// 🧱 CONTROL GENERAL
+// ===============================
+function ocultarTodas() {
+  for (let i = 1; i <= 7; i++) {
+    document.getElementById("p" + i)?.classList.add("hidden");
+  }
+}
+
+// ===============================
+// 🏦 PANTALLA 6
+// ===============================
+function mostrarPantalla6() {
+
+  ocultarTodas();
+
+  saldoBase6 = Number(dinero || 0);
+  eventoUsado6 = false;
+  valorFinalSimulacion = saldoBase6;
+
+  let p6 = document.getElementById("p6");
+
+  if (!p6) {
+    p6 = document.createElement("div");
+    p6.id = "p6";
+    document.body.appendChild(p6);
+  }
+
+  p6.innerHTML = `
+  <div class="container">
+
+    <h2>🏦 Baúl Financiero</h2>
+
+    <div class="card">
+      <h3>💰 Dinero en el banco</h3>
+
+      <p style="font-size:22px;font-weight:bold;">
+        S/ ${saldoBase6.toFixed(2)}
+      </p>
+
+      <p style="font-size:13px;color:#444;">
+        Este es todo tu dinero acumulado hasta el momento.
+      </p>
+    </div>
+
+    <div class="card">
+
+      <h3>🎲 Incertidumbre del sistema</h3>
+
+      <img id="cofre6"
+        src="cofre_cerrado.png"
+        style="width:140px;display:block;margin:auto;cursor:pointer;"
+        onclick="eventoCofre6()">
+
+      <p id="eventoTxt" style="min-height:90px;"></p>
+
+      <button onclick="eventoCofre6()">🎲 Activar evento</button>
+    </div>
+
+    <div class="card">
+
+      <h3>📊 Simulación</h3>
+
+      <!-- 🔥 NOTA DEL SISTEMA -->
+      <p style="font-size:12px;color:#b8860b;">
+        Nota: En esta simulación, las tasas de interés se manejan entre 2% y 15% anual,
+        con fines educativos y como simplificación del sistema financiero.
+      </p>
+
+      <label>Tipo</label>
+      <select id="tipo6">
+        <option value="compuesta">Compuesta</option>
+        <option value="simple">Simple</option>
+      </select>
+
+      <label>Tasa %</label>
+      <input id="tasa6" type="number" max="15">
+
+      <label>Años</label>
+      <input id="años6" type="number">
+
+      <button onclick="simular6()">📈 Simular</button>
+
+      <canvas id="graf6" width="650" height="250"></canvas>
+    </div>
+
+    <div class="card">
+
+      <h3>🎯 Progreso (Meta S/ 5000)</h3>
+
+      <div style="position:relative;width:100%;height:28px;background:#ddd;border-radius:10px;overflow:hidden;">
+        <div id="bar6" style="width:0%;height:100%;background:gold;"></div>
+        <div id="porcentaje6"
+          style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:bold;">
+          0%
+        </div>
+      </div>
+
+      <p id="estado6"></p>
+    </div>
+
+    <div class="card">
+
+      <button onclick="volverInicio6()">🔁 Volver</button>
+      <button onclick="reiniciarJuego6()">🔄 Reiniciar</button>
+      <button onclick="irPantalla7()">🏁 Finalizar</button>
+
+    </div>
+
+  </div>
+  `;
+
+  p6.classList.remove("hidden");
+  actualizarBarra6();
+}
+
+// ===============================
+// 📊 SIMULACIÓN
+// ===============================
+function simular6() {
+
+  tipo6 = document.getElementById("tipo6").value;
+
+  // 🔥 LÍMITE REAL 15%
+  let tasaInput = parseFloat(document.getElementById("tasa6").value) || 0;
+
+if (tasaInput > 15) {
+  tasaInput = 15;
+  document.getElementById("tasa6").value = 15;
+
+  document.getElementById("eventoTxt").innerText =
+    "⚠ La tasa máxima permitida por el sistema es 15% (ajustada automáticamente).";
+}
+
+tasa6 = tasaInput / 100;
+
+  años6 = parseInt(document.getElementById("años6").value) || 1;
+
+  let valores = [];
+  let base = saldoBase6;
+
+  for (let i = 0; i <= años6; i++) {
+    if (i === 0) valores.push(saldoBase6);
+    else if (tipo6 === "simple")
+      valores.push(saldoBase6 + saldoBase6 * tasa6 * i);
+    else {
+      base *= (1 + tasa6);
+      valores.push(base);
+    }
+  }
+
+  valorFinalSimulacion = valores[valores.length - 1];
+
+  let ctx = document.getElementById("graf6").getContext("2d");
+  ctx.clearRect(0, 0, 650, 250);
+
+  let max = Math.max(...valores);
+  if (max === 0) max = 1;
+
+  let sx = 500 / Math.max(años6, 1);
+  let sy = 180 / max;
+
+  ctx.beginPath();
+  ctx.moveTo(50, 220);
+  ctx.lineTo(600, 220);
+  ctx.moveTo(50, 220);
+  ctx.lineTo(50, 20);
+  ctx.stroke();
+
+  ctx.font = "12px Arial";
+  ctx.textAlign = "center";
+
+  for (let i = 0; i < valores.length; i++) {
+    let x = 50 + i * sx;
+    let y = 220 - valores[i] * sy;
+
+    ctx.fillStyle = "green";
+    ctx.beginPath();
+    ctx.arc(x, y, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "black";
+    ctx.fillText("S/ " + valores[i].toFixed(0), x, y - 10);
+    ctx.fillText("Año " + i, x, 240);
+  }
+
+  actualizarBarra6();
+}
+
+// ===============================
+// 🎲 EVENTO COFRE
+// ===============================
+function eventoCofre6() {
+
+  if (eventoUsado6) {
+    document.getElementById("eventoTxt").innerText =
+      "⛔ Ya activaste un evento.";
+    return;
+  }
+
+  eventoUsado6 = true;
+
+  const cofre = document.getElementById("cofre6");
+
+  const eventos = [
+    { titulo: "🏦 Tasas suben", descripcion: "Más rendimiento.", val: 0.04 },
+    { titulo: "📉 Crisis", descripcion: "Pierdes valor.", val: -0.06 },
+    { titulo: "💼 Bono", descripcion: "Premio financiero.", val: 0.08 },
+    { titulo: "💳 Comisión", descripcion: "Costo bancario.", val: -0.04 }
+  ];
+
+  let e = eventos[Math.floor(Math.random() * eventos.length)];
+
+  let antes = saldoBase6;
+  saldoBase6 += saldoBase6 * e.val;
+
+  if (cofre) {
+    cofre.src = "cofre_abierto.png";
+    setTimeout(() => cofre.src = "cofre_cerrado.png", 700);
+  }
+
+  document.getElementById("eventoTxt").innerText =
+`${e.titulo}
+
+${e.descripcion}
+
+Cambio: ${(saldoBase6 - antes).toFixed(2)}
+Saldo: ${saldoBase6.toFixed(2)}`;
+
+  actualizarBarra6();
+}
+
+// ===============================
+// 🎯 BARRA
+// ===============================
+function actualizarBarra6() {
+
+  let porcentaje = (valorFinalSimulacion / meta6) * 100;
+  if (porcentaje > 100) porcentaje = 100;
+
+  document.getElementById("bar6").style.width = porcentaje + "%";
+  document.getElementById("porcentaje6").innerText = porcentaje.toFixed(1) + "%";
+  document.getElementById("estado6").innerText =
+    `S/ ${valorFinalSimulacion.toFixed(2)} / 5000`;
+}
+
+// ===============================
+// 🔁 BOTONES
+// ===============================
+function volverInicio6() {
+  ocultarTodas();
+  document.getElementById("p5")?.classList.remove("hidden");
+}
+
+function reiniciarJuego6() {
+  saldoBase6 = Number(dinero || 0);
+  valorFinalSimulacion = saldoBase6;
+  mostrarPantalla6();
+}
+
+// ===============================
+// 🏁 PANTALLA 7 (GARANTIZADA)
+// ===============================
+function irPantalla7() {
+
+  ocultarTodas();
+
+  let canvas = document.getElementById("canvas");
+
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "canvas";
+    canvas.width = 800;
+    canvas.height = 500;
+    document.body.appendChild(canvas);
+  }
+
+  canvas.classList.remove("hidden");
+
+  const ctx = canvas.getContext("2d");
+
+  if (window._anim7) {
+    cancelAnimationFrame(window._anim7);
+  }
+
+  pantalla7(ctx);
+}
+
+// ===============================
+// 🏁 PANTALLA 7 COMPLETA + BOTÓN
+// ===============================
+function pantalla7(ctx) {
+
+  const canvas = ctx.canvas;
+
+  let confeti = [];
+
+  for (let i = 0; i < 60; i++) {
+    confeti.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 3 + 2,
+      d: Math.random() * 2 + 1,
+      c: ["#ffd700", "#ffffff", "#ff4d4d", "#4dd2ff"][Math.floor(Math.random() * 4)]
+    });
+  }
+
+  function drawConfeti() {
+    for (let p of confeti) {
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.y += p.d;
+      if (p.y > canvas.height) {
+        p.y = 0;
+        p.x = Math.random() * canvas.width;
+      }
+    }
+  }
+
+  let t = 0;
+
+  function draw() {
+
+    t += 0.05;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#0a0f1f";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    drawConfeti();
+
+    ctx.textAlign = "center";
+
+    let alpha = 0.5 + Math.sin(t * 3) * 0.5;
+
+    ctx.shadowColor = "#ffd700";
+    ctx.shadowBlur = 25;
+
+    ctx.fillStyle = `rgba(255,215,0,${alpha})`;
+    ctx.font = "bold 55px Arial";
+    ctx.fillText("¡FELICIDADES!", canvas.width / 2, 80);
+
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "20px Arial";
+    ctx.fillText("Has aprendido sobre interés simple y compuesto.", canvas.width / 2, 120);
+
+    ctx.font = "16px Arial";
+    ctx.fillText("Tomaste decisiones financieras inteligentes.", canvas.width / 2, 150);
+
+    ctx.font = "150px Arial";
+    ctx.fillText("🏆", canvas.width / 2 - 40, 340);
+
+    ctx.fillStyle = "#ffd700";
+    ctx.font = "18px Arial";
+    ctx.fillText("✨⭐ TU FUTURO FINANCIERO SERÁ BRILLANTE ⭐✨", canvas.width / 2, 450);
+
+    ctx.textAlign = "left";
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "16px Arial";
+    ctx.fillText("TU RESULTADO FINAL", 60, 260);
+
+    ctx.fillText("Dinero acumulado:", 60, 300);
+
+    ctx.fillStyle = "#ffd700";
+    ctx.font = "bold 22px Arial";
+    ctx.fillText("S/ " + (saldoBase6 || 0).toFixed(2), 60, 340);
+
+    let nx = canvas.width - 320;
+    let ny = 260;
+
+    ctx.font = "28px Arial";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("🏅", nx, ny);
+
+    ctx.font = "16px Arial";
+    ctx.fillText("Nivel alcanzado", nx + 35, ny - 5);
+
+    let nivelFinal =
+  saldoBase6 < 300 ? "APRENDIZ DE AHORRADOR" :
+  saldoBase6 < 700 ? "ESTRATEGA FINANCIERO" :
+  "MAGNATE FINANCIERO";
+
+ctx.fillStyle = "#ffd700";
+ctx.font = "bold 18px Arial";
+ctx.fillText(nivelFinal, nx + 35, ny + 20);
+    ctx.font = "16px Arial";
+    ctx.fillText("⭐ Haz demostrado", nx + 35, ny + 45);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "14px Arial";
+    ctx.fillText("✔ Conocimiento financiero", nx + 35, ny + 75);
+    ctx.fillText("✔ Toma de decisiones", nx + 35, ny + 100);
+    ctx.fillText("✔ Visión de futuro", nx + 35, ny + 125);
+
+    // =========================
+    // 🔁 BOTÓN MEJORADO
+    // =========================
+
+    let bx = canvas.width / 2 - 95;
+    let by = 455;
+    let bw = 190;
+    let bh = 45;
+
+    ctx.beginPath();
+    ctx.roundRect(bx, by, bw, bh, 12);
+
+    ctx.fillStyle = "#28a745";
+    ctx.fill();
+
+    ctx.strokeStyle = "#1e7e34";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 16px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("🔁 REINICIAR", canvas.width / 2, by + 28);
+
+    window._anim7 = requestAnimationFrame(draw);
+  }
+
+  draw();
+
+  // CLICK
+  canvas.onclick = function (e) {
+
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    let bx = canvas.width / 2 - 95;
+    let by = 455;
+
+    if (x > bx && x < bx + 190 && y > by && y < by + 45) {
+
+      cancelAnimationFrame(window._anim7);
+
+      saldoBase6 = 0;
+      eventoUsado6 = false;
+      pantalla = 1;
+
+      ocultarTodas();
+
+      if (typeof mostrarPantalla1 === "function") {
+        mostrarPantalla1();
+      } else {
+        location.reload();
+      }
+    }
+  };
+}
+
+</script>
+
+</body>
+</html>
